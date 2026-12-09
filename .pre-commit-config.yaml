@@ -154,3 +154,9 @@ repos:
       # API Odoo 19/20 eliminate; deocamdată doar avertizează (faza 3)
       - id: tb-odoo-lint
         args: [--warn-only]
+
+  # Pagina Apps (index.html) la zi cu readme/HISTORY.md.
+  - repo: https://github.com/dhongu/terrabit-pre-commit-hooks
+    rev: v1.23.0
+    hooks:
+      - id: check-history-index
