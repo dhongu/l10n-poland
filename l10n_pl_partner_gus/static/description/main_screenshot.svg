@@ -17,5 +17,5 @@
   
   <circle cx="222" cy="138" r="9" fill="#57B952"/><path d="M217.5 138 l3 3 l5.5 -6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="240" y="142" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#2F3A45">Name and address by NIP, REGON or KRS</text><circle cx="222" cy="166" r="9" fill="#57B952"/><path d="M217.5 166 l3 3 l5.5 -6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="240" y="170" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#2F3A45">VAT status from the MF white list</text><circle cx="222" cy="194" r="9" fill="#57B952"/><path d="M217.5 194 l3 3 l5.5 -6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="240" y="198" font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#2F3A45">Bank accounts from the white list</text>
   
-  
+  <g fill="none" stroke="#006F42" stroke-width="1.3"><circle cx="221" cy="227.5" r="6.5"/><ellipse cx="221" cy="227.5" rx="2.9250000000000003" ry="6.5"/><line x1="214.5" y1="227.5" x2="227.5" y2="227.5"/></g><text x="234" y="232" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#006F42">EN · RO · PL</text>
 </svg>
