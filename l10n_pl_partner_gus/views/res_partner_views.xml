@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.l10n_pl_partner_gus</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="l10n_pl_regon" invisible="parent_id or (country_code and country_code != 'PL')" />
+                <field name="l10n_pl_krs" invisible="parent_id or (country_code and country_code != 'PL') or not is_company" />
+                <label for="l10n_pl_vat_status" invisible="parent_id or not l10n_pl_vat_status" />
+                <div class="o_row" invisible="parent_id or not l10n_pl_vat_status">
+                    <field name="l10n_pl_vat_status" readonly="1" />
+                    <span class="text-muted">on</span>
+                    <field name="l10n_pl_vat_status_date" readonly="1" />
+                </div>
+                <div
+                    colspan="2"
+                    class="mb-2"
+                    invisible="parent_id or (country_code and country_code != 'PL')"
+                    groups="base.group_partner_manager"
+                >
+                    <button
+                        name="action_l10n_pl_fetch_gus"
+                        type="object"
+                        string="Fetch from GUS"
+                        icon="fa-download"
+                        class="btn btn-link p-0"
+                        help="Fill in the contact from the GUS REGON register by its NIP, REGON or KRS"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter" model="ir.ui.view">
+        <field name="name">res.partner.search.l10n_pl_partner_gus</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="l10n_pl_regon" />
+                <field name="l10n_pl_krs" />
+            </xpath>
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter
+                    name="l10n_pl_vat_active"
+                    string="PL VAT: Active"
+                    domain="[('l10n_pl_vat_status', '=', 'active')]"
+                />
+                <filter
+                    name="l10n_pl_vat_not_active"
+                    string="PL VAT: Not Active"
+                    domain="[('l10n_pl_vat_status', 'in', ('exempt', 'not_registered'))]"
+                />
+                <separator />
+            </xpath>
+            <xpath expr="//group[@name='group_by']" position="inside">
+                <filter name="group_l10n_pl_vat_status" string="PL VAT Status" context="{'group_by': 'l10n_pl_vat_status'}" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
