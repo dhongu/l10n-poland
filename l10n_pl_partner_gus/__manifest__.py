@@ -12,7 +12,8 @@
     "license": "LGPL-3",
     "consultant_sheet": "full",
     "development_status": "Beta",
-    "depends": ["l10n_pl_bank_verification"],
+    # l10n_pl_bank_verification: standard Odoo module (odoo/addons), MF white-list client
+    "depends": ["mail", "l10n_pl", "l10n_pl_bank_verification"],
     "data": [
         "views/res_config_settings_views.xml",
         "views/res_partner_views.xml",

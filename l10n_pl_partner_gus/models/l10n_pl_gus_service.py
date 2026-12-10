@@ -190,7 +190,9 @@ class L10nPlGusService(models.AbstractModel):
             entity = self._choose(rows)
             if not entity:
                 return None
-            report_name, prefix = REPORTS[(entity["Typ"], entity["SilosID"])]
+            report_name, prefix = REPORTS.get((entity.get("Typ"), entity.get("SilosID")), (None, None))
+            if not report_name:
+                raise GusError(f"no report for Typ {entity.get('Typ')} / SilosID {entity.get('SilosID')}")
             report_rows = self._parse_rows(
                 self._call(
                     url, "DanePobierzPelnyRaport", [("pRegon", entity["Regon"]), ("pNazwaRaportu", report_name)], sid
@@ -323,7 +325,7 @@ class L10nPlGusService(models.AbstractModel):
                 f"/api/search/nips/{nip}", params={"date": fields.Date.to_string(fields.Date.context_today(self))}
             )
             content = verification._handle_response(response)
-            entries = json.loads(content)["result"].get("entries") or []
+            entries = (json.loads(content).get("result") or {}).get("entries") or []
         except (requests.RequestException, ValueError, KeyError, TypeError) as error:
             _logger.warning("White list did not answer for NIP %s: %s", nip, error)
             return None
