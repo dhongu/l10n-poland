@@ -176,6 +176,8 @@ Changelog
 - The city of the list (``base_address_extended``, e.g. with
   ``l10n_pl_zip``) chosen by postal code and name.
 - Consultant sheet, usage screenshots and demo in English.
+- No traceback on an unknown GUS report type or a white list answering
+  without a result.
 
 Bug Tracker
 ===========

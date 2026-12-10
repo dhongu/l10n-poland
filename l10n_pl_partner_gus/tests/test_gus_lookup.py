@@ -59,6 +59,8 @@ NOT_FOUND = """<root><dane><ErrorCode>4</ErrorCode>
 ACCOUNT_1 = "12102010260000042270201111"
 ACCOUNT_2 = "70109010140000071219812874"
 
+LOGGER = "odoo.addons.l10n_pl_partner_gus.models.l10n_pl_gus_service"
+
 
 def mtom(method, result, namespace=gus.NS_PUBL):
     """An answer as GUS sends it: the SOAP envelope inside a multipart/related body"""
@@ -278,11 +280,11 @@ class TestGusLookup(TransactionCase):
             self.fetch(gus_fake=FakeGus(sid=""))
         down = FakeGus()
         down.answers["Zaloguj"] = requests.ConnectionError("down")
-        with self.assertRaisesRegex(UserError, "not available"):
+        with self.assertRaisesRegex(UserError, "not available"), self.assertLogs(LOGGER, "WARNING"):
             self.fetch(gus_fake=down)
         failing = FakeGus()
         failing.answers["DanePobierzPelnyRaport"] = requests.Timeout("slow")
-        with self.assertRaisesRegex(UserError, "not available"):
+        with self.assertRaisesRegex(UserError, "not available"), self.assertLogs(LOGGER, "WARNING"):
             self.fetch(gus_fake=failing)
         self.assertEqual(failing.methods()[-1], "Wyloguj", "the session is closed even when the search fails")
         self.assertEqual(self.partner.name, "To fill")
@@ -296,7 +298,11 @@ class TestGusLookup(TransactionCase):
     def test_ca11_white_list_down(self):
         """CA11: without the white list, the GUS data is still written, with a warning"""
         wl = MagicMock(side_effect=requests.ConnectionError("down"))
-        with patch(SERVICE, side_effect=FakeGus()), patch.object(self.Verification, "_make_request", wl):
+        with (
+            patch(SERVICE, side_effect=FakeGus()),
+            patch.object(self.Verification, "_make_request", wl),
+            self.assertLogs(LOGGER, "WARNING"),
+        ):
             action = self.partner.action_l10n_pl_fetch_gus()
         self.assertEqual(self.partner.name, "GŁÓWNY URZĄD STATYSTYCZNY")
         self.assertFalse(self.partner.l10n_pl_vat_status)
@@ -336,6 +342,19 @@ class TestGusLookup(TransactionCase):
         person = self.env["res.partner"].create({"name": "Anna", "parent_id": self.partner.id})
         self.assertEqual(person.l10n_pl_regon, "000331501")
         self.assertEqual(person.l10n_pl_vat_status, "active")
+
+    def test_unknown_report_and_null_white_list(self):
+        """Edge cases: an unknown Typ/SilosID pair or a white list answering ``result: null`` give no traceback"""
+        odd = FakeGus()
+        odd.answers["DaneSzukajPodmioty"] = odd.answers["DaneSzukajPodmioty"].replace(
+            "<SilosID>6</SilosID>", "<SilosID>9</SilosID>"
+        )
+        with self.assertRaisesRegex(UserError, "No entity found"):
+            self.fetch(gus_fake=odd)
+        response = MagicMock(status_code=200, content=b'{"result": null}')
+        with patch.object(self.Verification, "_make_request", return_value=response):
+            result = self.env["l10n.pl.gus.service"].white_list("5261040828")
+        self.assertFalse(result and result.get("accounts"))
 
     def test_parse_soap_fault(self):
         """A SOAP answer without a result is an unavailable GUS"""
