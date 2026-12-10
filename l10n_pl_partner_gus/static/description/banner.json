@@ -1,0 +1,11 @@
+{
+  "title": "Poland - Partner Data from GUS",
+  "summary": "Fill in Polish contacts from the official REGON register",
+  "edition": "community",
+  "features": [
+    "Name and address by NIP, REGON or KRS",
+    "VAT status from the MF white list",
+    "Bank accounts from the white list"
+  ],
+  "flag": "pl"
+}

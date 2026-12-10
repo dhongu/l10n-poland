@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.l10n_pl_partner_gus</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="l10n_pl.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='l10n_pl_section']" position="after">
+                <setting
+                    id="l10n_pl_gus"
+                    string="GUS REGON"
+                    company_dependent="1"
+                    groups="base.group_system"
+                    help="Fill in contacts from the GUS REGON register. The key is free: ask GUS at regon_bir@stat.gov.pl."
+                >
+                    <div class="content-group">
+                        <div class="row mt-2">
+                            <label for="l10n_pl_gus_api_key" class="col-lg-4 o_light_label" />
+                            <field name="l10n_pl_gus_api_key" password="True" />
+                        </div>
+                        <div class="mt-2">
+                            <field name="l10n_pl_gus_test_mode" class="oe_inline" />
+                            <label for="l10n_pl_gus_test_mode" class="o_light_label ms-2" />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
