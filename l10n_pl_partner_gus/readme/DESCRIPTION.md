@@ -2,11 +2,12 @@ Fills in a Polish contact from its NIP, REGON or KRS, with the data of the offic
 of the Polish statistics office (GUS, BIR service) and the VAT white list of the Ministry of
 Finance.
 
-- **One button on the contact**: *Fetch from GUS*, next to the Tax ID. It searches by the NIP, or by
+- **One button on the contact**: *Fetch from GUS*, under the Tax ID. It searches by the NIP, or by
   the REGON (9 or 14 digits) or the KRS when the contact has no NIP. The NIP and REGON check digits
   are verified before GUS is asked.
 - **Registered data**: name, street with building and unit number, postal code, post town,
-  voivodeship, country, Tax ID (`PL…`), REGON and, for companies in the National Court Register, the
+  voivodeship, country (and the city of the list when the cities of Poland are installed, e.g.
+  with `l10n_pl_zip`), Tax ID (`PL…`), REGON and, for companies in the National Court Register, the
   KRS number; phone, e-mail and website when GUS has them.
 - **Companies and sole traders**: a sole trader is filled in from the CEIDG activity, else the
   agricultural or the other one; a locality without streets is written as *locality number*, with

@@ -273,7 +273,18 @@ class L10nPlGusService(models.AbstractModel):
         ):
             if report.get(name):
                 values[field] = report[name].lower() if field != "phone" else report[name]
+        if city := self._city(country, values["zip"], post_town):
+            values["city_id"] = city.id
         return {key: value for key, value in values.items() if value or key in ("street2", "state_id")}
+
+    @api.model
+    def _city(self, country, zip_code, name):
+        """The city of the list (``base_address_extended``, e.g. with ``l10n_pl_zip``), when there is one"""
+        if "city_id" not in self.env["res.partner"]._fields or not name:
+            return None
+        City = self.env["res.city"]
+        domain = [("country_id", "=", country.id), ("name", "=ilike", name)]
+        return City.search(domain + [("zipcode", "=", zip_code)], limit=1) or City.search(domain, limit=1)
 
     @api.model
     def _krs(self, found):
