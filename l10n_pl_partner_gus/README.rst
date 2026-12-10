@@ -26,14 +26,15 @@ Fills in a Polish contact from its NIP, REGON or KRS, with the data of
 the official REGON register of the Polish statistics office (GUS, BIR
 service) and the VAT white list of the Ministry of Finance.
 
-- **One button on the contact**: *Fetch from GUS*, next to the Tax ID.
-  It searches by the NIP, or by the REGON (9 or 14 digits) or the KRS
-  when the contact has no NIP. The NIP and REGON check digits are
-  verified before GUS is asked.
+- **One button on the contact**: *Fetch from GUS*, under the Tax ID. It
+  searches by the NIP, or by the REGON (9 or 14 digits) or the KRS when
+  the contact has no NIP. The NIP and REGON check digits are verified
+  before GUS is asked.
 - **Registered data**: name, street with building and unit number,
-  postal code, post town, voivodeship, country, Tax ID (``PL…``), REGON
-  and, for companies in the National Court Register, the KRS number;
-  phone, e-mail and website when GUS has them.
+  postal code, post town, voivodeship, country (and the city of the list
+  when the cities of Poland are installed, e.g. with ``l10n_pl_zip``),
+  Tax ID (``PL…``), REGON and, for companies in the National Court
+  Register, the KRS number; phone, e-mail and website when GUS has them.
 - **Companies and sole traders**: a sole trader is filled in from the
   CEIDG activity, else the agricultural or the other one; a locality
   without streets is written as *locality number*, with the post town as
@@ -70,9 +71,10 @@ Configuration
    REGON, a contact person with e-mail and phone, the expected number of
    simultaneous users and, if fixed, the IP addresses of the Odoo
    server. The key is free.
-2. As an administrator, open **Settings → Accounting → Polish
-   Localization**, section **GUS REGON**, and enter the key in **GUS API
-   Key**. In a multi-company database, each company has its own key.
+2. As an administrator, open **Invoicing → Configuration → Settings**,
+   section **Polish Localization**, setting **GUS REGON**, and enter the
+   key in **GUS API Key**. In a multi-company database, each company has
+   its own key.
 3. To try the module without a key, tick **GUS Test Environment**: the
    GUS test service and its public key are used. Its data is complete
    but frozen (mostly as of 2014) and anonymised.
@@ -85,19 +87,77 @@ white-list accounts none is added, 10 by default).
 Usage
 =====
 
-1. Open a company contact in Poland (or without a country) and enter its
-   NIP in **Tax ID**; for a contact without a NIP, enter its **REGON**
-   or **KRS**.
-2. Click **Fetch from GUS**, under the identifiers.
-3. The contact is filled in with the registered name, address and
-   identifiers; the **VAT Status (PL)** shows the white-list status and
-   its date, and the missing bank accounts of the white list are added
-   on the **Invoicing** tab.
-4. The chatter keeps a note with the GUS report used and the previous
-   values of the replaced fields.
-5. In the contacts list, the filters **PL VAT: Active** and **PL VAT:
-   Not Active** and the grouping **PL VAT Status** show the partners by
-   their VAT status.
+1. As an administrator, open **Invoicing → Configuration → Settings**,
+   section **Polish Localization**, and enter the key received from GUS
+   in **GUS API Key** (or tick **GUS Test Environment** to try the
+   module with the GUS test service).
+
+   |Settings, section Polish Localization: the setting GUS REGON with
+   the GUS API Key field filled in and the GUS Test Environment box|
+
+2. In **Contacts**, create a company contact and type its NIP in **VAT**
+   (or, without a NIP, its **REGON** or **KRS**). Click **Fetch from
+   GUS**.
+
+   |Contact New customer with VAT 5261040828, empty REGON and KRS
+   fields, and the Fetch from GUS button|
+
+3. The contact is filled in with the registered name and address, the
+   Tax ID, the REGON, the KRS, the contact details from GUS and the
+   **VAT Status (PL)** from the white list, with its date.
+
+   |Contact GŁÓWNY URZĄD STATYSTYCZNY filled in from GUS: address, VAT,
+   REGON and VAT Status Active, with the confirmation notification and
+   the chatter note|
+
+4. A contact with only its REGON or KRS is found too, and its Tax ID is
+   filled in from GUS.
+
+   |Contact PRZYKŁAD SPÓŁKA AKCYJNA created with only the REGON
+   630303738, filled in from GUS with VAT PL7792433421 and KRS
+   0000140528|
+
+5. On a contact that already had data, the GUS data replaces the name,
+   the address and the identifiers; the chatter note lists the previous
+   values.
+
+   |Chatter note Data fetched from GUS REGON with the previous name,
+   street and city, and the bank account added from the white list|
+
+6. The bank accounts of the white list that the contact did not have are
+   added on the **Invoicing** tab (never deleted); they still have to be
+   trusted for outgoing payments. A company with more than 10 accounts
+   on the list gets none.
+
+   |Tab Invoicing: the Bank accounts field with the account added from
+   the white list|
+
+7. An entity that ended its activity, was struck off or went bankrupt is
+   filled in with a warning.
+
+   |Sole trader JAN TESTOWY USŁUGI filled in from GUS, with the warning
+   The entity is not active in REGON since 2024-03-31|
+
+8. A NIP unknown to GUS, a missing or refused key, or an unavailable
+   service change nothing and say why.
+
+   |Dialog No entity found in REGON for NIP 1231231237|
+
+9. In the contacts list, group by **PL VAT Status** or use the filters
+   **PL VAT: Active** and **PL VAT: Not Active**.
+
+   |Contacts list grouped by PL VAT Status: the group Active with three
+   companies and the group Not registered with JAN TESTOWY USŁUGI|
+
+.. |Settings, section Polish Localization: the setting GUS REGON with the GUS API Key field filled in and the GUS Test Environment box| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/01_settings_gus.png
+.. |Contact New customer with VAT 5261040828, empty REGON and KRS fields, and the Fetch from GUS button| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/02_contact_before_fetch.png
+.. |Contact GŁÓWNY URZĄD STATYSTYCZNY filled in from GUS: address, VAT, REGON and VAT Status Active, with the confirmation notification and the chatter note| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/03_contact_after_fetch.png
+.. |Contact PRZYKŁAD SPÓŁKA AKCYJNA created with only the REGON 630303738, filled in from GUS with VAT PL7792433421 and KRS 0000140528| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/04_contact_regon_only.png
+.. |Chatter note Data fetched from GUS REGON with the previous name, street and city, and the bank account added from the white list| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/05_chatter_note.png
+.. |Tab Invoicing: the Bank accounts field with the account added from the white list| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/06_bank_accounts.png
+.. |Sole trader JAN TESTOWY USŁUGI filled in from GUS, with the warning The entity is not active in REGON since 2024-03-31| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/07_inactive_warning.png
+.. |Dialog No entity found in REGON for NIP 1231231237| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/08_not_found_error.png
+.. |Contacts list grouped by PL VAT Status: the group Active with three companies and the group Not registered with JAN TESTOWY USŁUGI| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/09_contacts_vat_status.png
 
 Changelog
 =========
@@ -113,6 +173,9 @@ Changelog
 - VAT status (with its date) and missing bank accounts from the Ministry
   of Finance white list, through ``l10n_pl_bank_verification``.
 - GUS key and test environment in the company settings.
+- The city of the list (``base_address_extended``, e.g. with
+  ``l10n_pl_zip``) chosen by postal code and name.
+- Consultant sheet, usage screenshots and demo in English.
 
 Bug Tracker
 ===========

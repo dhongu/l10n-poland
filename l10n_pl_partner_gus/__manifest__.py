@@ -10,6 +10,7 @@
     "countries": ["pl"],
     "images": ["static/description/main_screenshot.png"],
     "license": "LGPL-3",
+    "consultant_sheet": "full",
     "development_status": "Beta",
     "depends": ["l10n_pl_bank_verification"],
     "data": [

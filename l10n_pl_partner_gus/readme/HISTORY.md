@@ -7,3 +7,5 @@
 - VAT status (with its date) and missing bank accounts from the Ministry of Finance white list,
   through `l10n_pl_bank_verification`.
 - GUS key and test environment in the company settings.
+- The city of the list (`base_address_extended`, e.g. with `l10n_pl_zip`) chosen by postal code and name.
+- Consultant sheet, usage screenshots and demo in English.

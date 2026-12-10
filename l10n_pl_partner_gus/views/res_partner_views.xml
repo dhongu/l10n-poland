@@ -4,15 +4,17 @@
         <field name="name">res.partner.form.l10n_pl_partner_gus</field>
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form" />
+        <!-- before base_vat (15), which moves the Tax ID into a div: the fields stay in the group -->
+        <field name="priority">14</field>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='vat']" position="after">
                 <field name="l10n_pl_regon" invisible="parent_id or (country_code and country_code != 'PL')" />
                 <field name="l10n_pl_krs" invisible="parent_id or (country_code and country_code != 'PL') or not is_company" />
                 <label for="l10n_pl_vat_status" invisible="parent_id or not l10n_pl_vat_status" />
-                <div class="o_row" invisible="parent_id or not l10n_pl_vat_status">
-                    <field name="l10n_pl_vat_status" readonly="1" />
+                <div class="d-flex gap-2" invisible="parent_id or not l10n_pl_vat_status">
+                    <field name="l10n_pl_vat_status" readonly="1" class="oe_inline" />
                     <span class="text-muted">on</span>
-                    <field name="l10n_pl_vat_status_date" readonly="1" />
+                    <field name="l10n_pl_vat_status_date" readonly="1" class="oe_inline" />
                 </div>
                 <div
                     colspan="2"

@@ -320,6 +320,16 @@ class TestGusLookup(TransactionCase):
         self.assertIn("BIR12OsPrawna", note)
         self.assertIn(f"PL{ACCOUNT_1}", note)
 
+    def test_city_from_the_list(self):
+        """Decision: with the cities of Poland (base_address_extended), the city of the list is chosen"""
+        if "city_id" not in self.partner._fields:
+            self.skipTest("base_address_extended is not installed")
+        city = self.env["res.city"].create(
+            {"name": "Warszawa", "zipcode": "00-925", "country_id": self.env.ref("base.pl").id}
+        )
+        self.fetch()
+        self.assertEqual(self.partner.city_id, city)
+
     def test_contact_person_and_commercial_fields(self):
         """Edge case: the identifiers and the VAT status are shared with the contact persons"""
         self.fetch()
