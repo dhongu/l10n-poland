@@ -1,0 +1,278 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_pl_partner_gus
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 15:13+0000\n"
+"PO-Revision-Date: 2026-12-10 15:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.view_partner_form
+msgid "<span class=\"text-muted\">on</span>"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields.selection,name:l10n_pl_partner_gus.selection__res_partner__l10n_pl_vat_status__active
+msgid "Active"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "Bank accounts added from the white list:"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model,name:l10n_pl_partner_gus.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model,name:l10n_pl_partner_gus.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model,name:l10n_pl_partner_gus.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "Data fetched from GUS"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "Data fetched from GUS REGON (%(report)s, REGON %(regon)s)."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_l10n_pl_gus_service__display_name
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "Enter the NIP (Tax ID), the REGON or the KRS of the company."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields.selection,name:l10n_pl_partner_gus.selection__res_partner__l10n_pl_vat_status__exempt
+msgid "Exempt"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.view_partner_form
+msgid "Fetch from GUS"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.res_config_settings_view_form
+msgid ""
+"Fill in contacts from the GUS REGON register. The key is free: ask GUS at "
+"regon_bir@stat.gov.pl."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.view_partner_form
+msgid ""
+"Fill in the contact from the GUS REGON register by its NIP, REGON or KRS"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_company__l10n_pl_gus_api_key
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_config_settings__l10n_pl_gus_api_key
+msgid "GUS API Key"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.res_config_settings_view_form
+msgid "GUS REGON"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model,name:l10n_pl_partner_gus.model_l10n_pl_gus_service
+msgid "GUS REGON lookup"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_company__l10n_pl_gus_test_mode
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_config_settings__l10n_pl_gus_test_mode
+msgid "GUS Test Environment"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/l10n_pl_gus_service.py:0
+msgid "GUS is not available, try again later."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/l10n_pl_gus_service.py:0
+msgid "GUS refused the API key. Check it in Settings."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_l10n_pl_gus_service__id
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_partner__l10n_pl_krs
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_users__l10n_pl_krs
+msgid "KRS"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "No entity found in REGON for %(label)s %(value)s."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields.selection,name:l10n_pl_partner_gus.selection__res_partner__l10n_pl_vat_status__not_registered
+msgid "Not registered"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_partner__l10n_pl_krs
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_users__l10n_pl_krs
+msgid "Number in the National Court Register (Krajowy Rejestr Sądowy)."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.view_res_partner_filter
+msgid "PL VAT Status"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.view_res_partner_filter
+msgid "PL VAT: Active"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model_terms:ir.ui.view,arch_db:l10n_pl_partner_gus.view_res_partner_filter
+msgid "PL VAT: Not Active"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "Previous values:"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_partner__l10n_pl_regon
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_users__l10n_pl_regon
+msgid "REGON"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/l10n_pl_gus_service.py:0
+msgid "Set the GUS API key in Settings."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_partner__l10n_pl_regon
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_users__l10n_pl_regon
+msgid "Statistical number of the entity in the GUS REGON register."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_partner__l10n_pl_vat_status
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_users__l10n_pl_vat_status
+msgid ""
+"Status of the partner on the VAT white list of the Polish Ministry of "
+"Finance, on the date shown."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "The KRS %s is not valid."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "The NIP %s is not valid."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "The REGON %s is not valid."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "The VAT status could not be checked on the white list."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "The contact was filled in from the REGON register."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "The entity is not active in REGON since %s."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#. odoo-python
+#: code:addons/l10n_pl_partner_gus/models/res_partner.py:0
+msgid "The white list has %s bank accounts for this NIP; they were not added."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_company__l10n_pl_gus_test_mode
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_config_settings__l10n_pl_gus_test_mode
+msgid ""
+"Use the GUS test environment with its public key: a full but frozen and "
+"anonymised database."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_company__l10n_pl_gus_api_key
+#: model:ir.model.fields,help:l10n_pl_partner_gus.field_res_config_settings__l10n_pl_gus_api_key
+msgid ""
+"User key of the GUS REGON service (BIR), free on request at "
+"regon_bir@stat.gov.pl."
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_partner__l10n_pl_vat_status
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_users__l10n_pl_vat_status
+msgid "VAT Status (PL)"
+msgstr ""
+
+#. module: l10n_pl_partner_gus
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_partner__l10n_pl_vat_status_date
+#: model:ir.model.fields,field_description:l10n_pl_partner_gus.field_res_users__l10n_pl_vat_status_date
+msgid "VAT Status Date"
+msgstr ""
