@@ -1,0 +1,9 @@
+## 19.0.1.0.0 (2026-12-10)
+
+**Added**
+
+- *Fetch from GUS* on the contact: name, address, Tax ID, REGON and KRS from the GUS REGON register
+  (BIR service, 1.2 reports), by NIP, REGON or KRS.
+- VAT status (with its date) and missing bank accounts from the Ministry of Finance white list,
+  through `l10n_pl_bank_verification`.
+- GUS key and test environment in the company settings.
