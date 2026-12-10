@@ -17,7 +17,7 @@ Poland - Partner Data from GUS
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fl10n--poland-lightgray.png?logo=github
-    :target: https://github.com/dhongu/l10n-poland/tree/19.0/l10n_pl_partner_gus
+    :target: https://github.com/dhongu/l10n-poland/tree/20.0/l10n_pl_partner_gus
     :alt: dhongu/l10n-poland
 
 |badge1| |badge2| |badge3|
@@ -149,18 +149,28 @@ Usage
    |Contacts list grouped by PL VAT Status: the group Active with three
    companies and the group Not registered with JAN TESTOWY USŁUGI|
 
-.. |Settings, section Polish Localization: the setting GUS REGON with the GUS API Key field filled in and the GUS Test Environment box| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/01_settings_gus.png
-.. |Contact New customer with VAT 5261040828, empty REGON and KRS fields, and the Fetch from GUS button| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/02_contact_before_fetch.png
-.. |Contact GŁÓWNY URZĄD STATYSTYCZNY filled in from GUS: address, VAT, REGON and VAT Status Active, with the confirmation notification and the chatter note| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/03_contact_after_fetch.png
-.. |Contact PRZYKŁAD SPÓŁKA AKCYJNA created with only the REGON 630303738, filled in from GUS with VAT PL7792433421 and KRS 0000140528| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/04_contact_regon_only.png
-.. |Chatter note Data fetched from GUS REGON with the previous name, street and city, and the bank account added from the white list| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/05_chatter_note.png
-.. |Tab Invoicing: the Bank accounts field with the account added from the white list| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/06_bank_accounts.png
-.. |Sole trader JAN TESTOWY USŁUGI filled in from GUS, with the warning The entity is not active in REGON since 2024-03-31| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/07_inactive_warning.png
-.. |Dialog No entity found in REGON for NIP 1231231237| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/08_not_found_error.png
-.. |Contacts list grouped by PL VAT Status: the group Active with three companies and the group Not registered with JAN TESTOWY USŁUGI| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/19.0/l10n_pl_partner_gus/static/description/en/09_contacts_vat_status.png
+.. |Settings, section Polish Localization: the setting GUS REGON with the GUS API Key field filled in and the GUS Test Environment box| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/01_settings_gus.png
+.. |Contact New customer with VAT 5261040828, empty REGON and KRS fields, and the Fetch from GUS button| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/02_contact_before_fetch.png
+.. |Contact GŁÓWNY URZĄD STATYSTYCZNY filled in from GUS: address, VAT, REGON and VAT Status Active, with the confirmation notification and the chatter note| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/03_contact_after_fetch.png
+.. |Contact PRZYKŁAD SPÓŁKA AKCYJNA created with only the REGON 630303738, filled in from GUS with VAT PL7792433421 and KRS 0000140528| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/04_contact_regon_only.png
+.. |Chatter note Data fetched from GUS REGON with the previous name, street and city, and the bank account added from the white list| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/05_chatter_note.png
+.. |Tab Invoicing: the Bank accounts field with the account added from the white list| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/06_bank_accounts.png
+.. |Sole trader JAN TESTOWY USŁUGI filled in from GUS, with the warning The entity is not active in REGON since 2024-03-31| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/07_inactive_warning.png
+.. |Dialog No entity found in REGON for NIP 1231231237| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/08_not_found_error.png
+.. |Contacts list grouped by PL VAT Status: the group Active with three companies and the group Not registered with JAN TESTOWY USŁUGI| image:: https://raw.githubusercontent.com/dhongu/l10n-poland/20.0/l10n_pl_partner_gus/static/description/en/09_contacts_vat_status.png
 
 Changelog
 =========
+
+20.0.1.0.0 (2026-12-10)
+-----------------------
+
+**Changed**
+
+- Migration to 20.0: the MF white-list client comes from ``l10n_pl``
+  (``l10n_pl_bank_verification`` was merged into it); bank accounts use
+  ``account_number``; ``is_company`` is computed from the Tax ID, so the
+  KRS field shows on any Polish contact without a parent company.
 
 19.0.1.0.1 (2026-12-10)
 -----------------------
@@ -213,6 +223,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/l10n-poland <https://github.com/dhongu/l10n-poland/tree/19.0/l10n_pl_partner_gus>`_ project on GitHub.
+This module is part of the `dhongu/l10n-poland <https://github.com/dhongu/l10n-poland/tree/20.0/l10n_pl_partner_gus>`_ project on GitHub.
 
 You are welcome to contribute.

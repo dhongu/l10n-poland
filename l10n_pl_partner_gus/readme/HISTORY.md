@@ -1,3 +1,11 @@
+## 20.0.1.0.0 (2026-12-10)
+
+**Changed**
+
+- Migration to 20.0: the MF white-list client comes from `l10n_pl` (`l10n_pl_bank_verification`
+  was merged into it); bank accounts use `account_number`; `is_company` is computed from the Tax ID,
+  so the KRS field shows on any Polish contact without a parent company.
+
 ## 19.0.1.0.1 (2026-12-10)
 
 **Added**

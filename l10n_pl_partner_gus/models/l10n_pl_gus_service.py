@@ -108,7 +108,7 @@ class L10nPlGusService(models.AbstractModel):
         headers = {"Content-Type": "application/soap+xml; charset=utf-8"}
         if sid:
             headers["sid"] = sid
-        timeout = int(self.env["ir.config_parameter"].sudo().get_param("l10n_pl_partner_gus.timeout", GUS_TIMEOUT))
+        timeout = self.env["ir.config_parameter"].sudo().get_int("l10n_pl_partner_gus.timeout", GUS_TIMEOUT)
         try:
             response = requests.post(
                 url, data=self._envelope(url, action + method, body), headers=headers, timeout=timeout
@@ -255,7 +255,6 @@ class L10nPlGusService(models.AbstractModel):
         nip = get("nip", "Nip")
         values = {
             "name": get("nazwa", "Nazwa"),
-            "is_company": True,
             "street": street,
             "street2": street2,
             "zip": self._format_zip(get("adSiedzKodPocztowy", "KodPocztowy")),
@@ -314,7 +313,7 @@ class L10nPlGusService(models.AbstractModel):
 
     @api.model
     def white_list(self, nip):
-        """VAT status and bank accounts from the MF white list, through ``l10n_pl_bank_verification``.
+        """VAT status and bank accounts from the MF white list, through the client of ``l10n_pl``.
 
         :return: ``None`` when the white list did not answer, else a dict with ``status`` (``active``,
             ``exempt`` or ``not_registered``) and ``accounts`` (26-digit account numbers)
@@ -322,7 +321,7 @@ class L10nPlGusService(models.AbstractModel):
         verification = self.env["l10n_pl.bank.account.verification"]
         try:
             response = verification._make_request(
-                f"/api/search/nips/{nip}", params={"date": fields.Date.to_string(fields.Date.context_today(self))}
+                f"/search/nips/{nip}", params={"date": fields.Date.to_string(fields.Date.context_today(self))}
             )
             content = verification._handle_response(response)
             entries = (json.loads(content).get("result") or {}).get("entries") or []

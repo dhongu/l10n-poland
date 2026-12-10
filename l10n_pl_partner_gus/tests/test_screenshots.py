@@ -143,11 +143,10 @@ class TestPlGusScreenshots(ScreenshotCase or object):
             patcher.start()
             cls.addClassCleanup(patcher.stop)
         Partner = env["res.partner"]
-        cls.new_partner = Partner.create({"name": "New customer", "is_company": True, "vat": NIP_ACTIVE})
+        cls.new_partner = Partner.create({"name": "New customer", "vat": NIP_ACTIVE})
         cls.old_partner = Partner.create(
             {
                 "name": "Example (old name)",
-                "is_company": True,
                 "vat": f"PL{NIP_OLD}",
                 "street": "Old Street 1",
                 "city": "Kraków",
@@ -155,11 +154,9 @@ class TestPlGusScreenshots(ScreenshotCase or object):
             }
         )
         cls.old_partner.action_l10n_pl_fetch_gus()
-        cls.ended_partner = Partner.create({"name": "Jan Testowy", "is_company": True, "vat": NIP_ENDED})
-        cls.regon_partner = Partner.create(
-            {"name": "Customer by REGON", "is_company": True, "l10n_pl_regon": REGON_ONLY}
-        )
-        cls.unknown_partner = Partner.create({"name": "Unknown company", "is_company": True, "vat": NIP_UNKNOWN})
+        cls.ended_partner = Partner.create({"name": "Jan Testowy", "vat": NIP_ENDED})
+        cls.regon_partner = Partner.create({"name": "Customer by REGON", "l10n_pl_regon": REGON_ONLY})
+        cls.unknown_partner = Partner.create({"name": "Unknown company", "vat": NIP_UNKNOWN})
         cls.menu = env.ref("contacts.menu_contacts")
         cls.settings_action = env.ref("account.action_account_config")
         cls.list_action = env["ir.actions.act_window"].create(
@@ -257,7 +254,7 @@ class TestPlGusScreenshots(ScreenshotCase or object):
     def test_capture_gif(self):
         # no "Potential duplicates" banner: the example contact loses the same NIP
         self.new_partner.vat = False
-        partner = self.env["res.partner"].create({"name": "New customer", "is_company": True})
+        partner = self.env["res.partner"].create({"name": "New customer"})
         self.env.flush_all()
         self.capture_gif(
             [

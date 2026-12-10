@@ -128,7 +128,7 @@ class TestGusLookup(TransactionCase):
         super().setUpClass()
         cls.env.company.l10n_pl_gus_api_key = "KEY45678901234567890"
         cls.env.company.l10n_pl_gus_test_mode = False
-        cls.partner = cls.env["res.partner"].create({"name": "To fill", "is_company": True, "vat": f"PL{NIP}"})
+        cls.partner = cls.env["res.partner"].create({"name": "To fill", "vat": f"PL{NIP}"})
         cls.Verification = cls.registry["l10n_pl.bank.account.verification"]
 
     def fetch(self, partner=None, gus_fake=None, wl=None):
@@ -179,7 +179,7 @@ class TestGusLookup(TransactionCase):
 
     def test_ca3_sole_trader_ceidg_activity(self):
         """CA3: a sole trader is filled in from the CEIDG activity; village address with the post town"""
-        partner = self.env["res.partner"].create({"name": "Trader", "is_company": True, "vat": NIP_TRADER})
+        partner = self.env["res.partner"].create({"name": "Trader", "vat": NIP_TRADER})
         fake = FakeGus(search=SEARCH_F, report=REPORT_F)
         self.fetch(partner, fake, white_list(nip=NIP_TRADER))
         self.assertEqual(fake.calls[2][1], {"pRegon": "276592498", "pNazwaRaportu": "BIR12OsFizycznaDzialalnoscCeidg"})
@@ -202,19 +202,19 @@ class TestGusLookup(TransactionCase):
     def test_ca3_agricultural_when_no_ceidg(self):
         """CA3: without a CEIDG activity, the agricultural one"""
         search = SEARCH_F.split("</dane>")[0] + "</dane></root>"
-        partner = self.env["res.partner"].create({"name": "Farmer", "is_company": True, "vat": NIP_TRADER})
+        partner = self.env["res.partner"].create({"name": "Farmer", "vat": NIP_TRADER})
         fake = FakeGus(search=search, report=REPORT_F.replace("fizC_", "fizR_"))
         self.fetch(partner, fake, white_list(nip=NIP_TRADER))
         self.assertEqual(fake.calls[2][1]["pNazwaRaportu"], "BIR12OsFizycznaDzialalnoscRolnicza")
 
     def test_ca4_regon_and_krs_without_nip(self):
         """CA4: the REGON or the KRS alone are enough, and the Tax ID is filled in"""
-        partner = self.env["res.partner"].create({"name": "By REGON", "is_company": True, "l10n_pl_regon": "000331501"})
+        partner = self.env["res.partner"].create({"name": "By REGON", "l10n_pl_regon": "000331501"})
         _action, fake, _wl = self.fetch(partner)
         self.assertEqual(fake.calls[1][1]["pParametryWyszukiwania"], ["000331501"])
         self.assertEqual(partner.vat, f"PL{NIP}")
 
-        partner = self.env["res.partner"].create({"name": "By KRS", "is_company": True, "l10n_pl_krs": "135115"})
+        partner = self.env["res.partner"].create({"name": "By KRS", "l10n_pl_krs": "135115"})
         _action, fake, _wl = self.fetch(partner)
         self.assertEqual(fake.calls[1][1]["pParametryWyszukiwania"], ["0000135115"])
         self.assertEqual(partner.name, "GŁÓWNY URZĄD STATYSTYCZNY")
@@ -222,7 +222,7 @@ class TestGusLookup(TransactionCase):
     def test_ca5_vat_status(self):
         """CA5: the VAT status and its date from the white list, searchable"""
         _action, _fake, wl = self.fetch(wl=white_list(status="Zwolniony"))
-        self.assertEqual(wl.call_args.args[0], f"/api/search/nips/{NIP}")
+        self.assertEqual(wl.call_args.args[0], f"/search/nips/{NIP}")
         self.assertEqual(self.partner.l10n_pl_vat_status, "exempt")
         self.assertTrue(self.partner.l10n_pl_vat_status_date)
         not_active = self.env["res.partner"].search([("l10n_pl_vat_status", "in", ("exempt", "not_registered"))])
@@ -233,12 +233,12 @@ class TestGusLookup(TransactionCase):
     def test_ca6_bank_accounts_added_once(self):
         """CA6: the white-list accounts are added, existing ones kept, none duplicated or deleted"""
         own = self.env["res.partner.bank"].create(
-            {"partner_id": self.partner.id, "acc_number": "PL61109010140000071219812874"}
+            {"partner_id": self.partner.id, "account_number": "PL61109010140000071219812874"}
         )
         self.fetch(wl=white_list(accounts=(ACCOUNT_1, ACCOUNT_2)))
         self.fetch(wl=white_list(accounts=(ACCOUNT_1,)))
-        numbers = sorted(self.partner.bank_ids.mapped("acc_number"))
-        self.assertEqual(numbers, sorted([own.acc_number, f"PL{ACCOUNT_1}", f"PL{ACCOUNT_2}"]))
+        numbers = sorted(self.partner.bank_ids.mapped("account_number"))
+        self.assertEqual(numbers, sorted([own.account_number, f"PL{ACCOUNT_1}", f"PL{ACCOUNT_2}"]))
 
     def test_ca6_too_many_bank_accounts(self):
         """CA6: above the limit, no account is added and the note says how many there are"""

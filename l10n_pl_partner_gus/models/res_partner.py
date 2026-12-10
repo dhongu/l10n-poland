@@ -104,19 +104,20 @@ class ResPartner(models.Model):
         }
 
     def _l10n_pl_max_bank_accounts(self):
-        get_param = self.env["ir.config_parameter"].sudo().get_param
-        return int(get_param("l10n_pl_partner_gus.max_bank_accounts", MAX_BANK_ACCOUNTS))
+        return (
+            self.env["ir.config_parameter"].sudo().get_int("l10n_pl_partner_gus.max_bank_accounts", MAX_BANK_ACCOUNTS)
+        )
 
     def _l10n_pl_add_bank_accounts(self, account_numbers):
         """Add the white-list accounts the partner does not have; never delete one"""
         if len(account_numbers) > self._l10n_pl_max_bank_accounts():
             return self.env["res.partner.bank"]
-        existing = {re.sub(r"\W", "", acc).upper().removeprefix("PL") for acc in self.bank_ids.mapped("acc_number")}
+        existing = {re.sub(r"\W", "", acc).upper().removeprefix("PL") for acc in self.bank_ids.mapped("account_number")}
         new = [number for number in account_numbers if number not in existing]
         if not new:
             return self.env["res.partner.bank"]
         return self.env["res.partner.bank"].create(
-            [{"partner_id": self.id, "acc_number": f"PL{number}"} for number in dict.fromkeys(new)]
+            [{"partner_id": self.id, "account_number": f"PL{number}"} for number in dict.fromkeys(new)]
         )
 
     def _l10n_pl_post_gus_note(self, found, changes, banks, warnings):
@@ -130,7 +131,7 @@ class ResPartner(models.Model):
         if banks:
             body += Markup("<p>%s %s</p>") % (
                 self.env._("Bank accounts added from the white list:"),
-                ", ".join(banks.mapped("acc_number")),
+                ", ".join(banks.mapped("account_number")),
             )
         for warning in warnings:
             body += Markup("<p>%s</p>") % warning
