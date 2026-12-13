@@ -1,3 +1,9 @@
+## 19.0.1.0.2 (2026-12-13)
+
+**Changed**
+
+- Apps Store page (`static/description/index.html`) regenerated with the Terrabit template.
+
 ## 19.0.1.0.1 (2026-12-10)
 
 **Added**
