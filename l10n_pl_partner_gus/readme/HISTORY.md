@@ -3,6 +3,7 @@
 **Changed**
 
 - Apps Store page (`static/description/index.html`) regenerated with the Terrabit template.
+- Apps Store banner without the Odoo version (the store already shows the versions).
 
 ## 20.0.1.0.0 (2026-12-10)
 
