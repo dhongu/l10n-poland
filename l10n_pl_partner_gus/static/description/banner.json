@@ -7,5 +7,6 @@
     "VAT status from the MF white list",
     "Bank accounts from the white list"
   ],
-  "flag": "pl"
+  "flag": "pl",
+  "screenshot": {"file": "static/description/en/03_contact_after_fetch.png", "crop": [0, 0, 685]}
 }
