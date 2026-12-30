@@ -4,7 +4,7 @@
     "name": "Poland - Partner Data from GUS",
     "summary": "Fill in a Polish contact from its NIP, REGON or KRS, from the GUS REGON register",
     "version": "19.0.1.0.2",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
     "countries": ["pl"],
