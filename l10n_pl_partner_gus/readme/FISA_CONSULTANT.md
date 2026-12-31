@@ -28,8 +28,8 @@ fills in the contact.
 - **VAT white list** (Wykaz podatników VAT): published by the Ministry of Finance; it gives the VAT
   status of a NIP (active, exempt, not registered) and its declared bank accounts. Payments over
   15,000 PLN to an account that is not on the list carry tax risks for the payer; the standard Odoo
-  module *Poland - Bank Account Verification* checks them at payment. This module reads the list
-  through that module, it does not call it a second time.
+  module *Poland - Bank Account Verification* checks them at payment. This module reads the
+  list directly from the free service of the Ministry of Finance; no key is needed.
 - REGON says whether an entity is active (ended, struck off, bankrupt); it does not say whether it is
   an active VAT payer — that comes from the white list.
 
