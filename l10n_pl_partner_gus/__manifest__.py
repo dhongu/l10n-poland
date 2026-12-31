@@ -3,7 +3,7 @@
 {
     "name": "Poland - Partner Data from GUS",
     "summary": "Fill in a Polish contact from its NIP, REGON or KRS, from the GUS REGON register",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.3",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Localization",
@@ -12,7 +12,7 @@
     "license": "LGPL-3",
     "consultant_sheet": "full",
     "development_status": "Beta",
-    # l10n_pl_bank_verification: standard Odoo module (odoo/addons), MF white-list client
+    # l10n_pl_bank_verification: standard Odoo module (odoo/addons), checks the accounts at payment
     "depends": ["mail", "l10n_pl", "l10n_pl_bank_verification"],
     "data": [
         "views/res_config_settings_views.xml",
