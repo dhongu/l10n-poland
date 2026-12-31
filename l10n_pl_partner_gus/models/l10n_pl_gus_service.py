@@ -1,7 +1,6 @@
 # ©  2026 Terrabit
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 
-import json
 import logging
 import re
 
@@ -65,7 +64,9 @@ END_DATES = (
     "dataOrzeczeniaOUpadlosci",
     "dataZakonczeniaPostepowaniaUpadlosciowego",
 )
-# Status of the MF white list (Wykaz podatników VAT)
+# MF white list (Wykaz podatników VAT): public service of the Polish Ministry of Finance, without a key
+WHITE_LIST_URL = "https://wykazpodatnikowvat.mf.gov.pl/api/search/nips/"
+# Status of the MF white list
 WHITE_LIST_STATUS = {"Czynny": "active", "Zwolniony": "exempt"}
 SOAP_ENVELOPE_RE = re.compile(rb"<(?:\w+:)?Envelope\b.*</(?:\w+:)?Envelope>", re.DOTALL)
 
@@ -313,19 +314,23 @@ class L10nPlGusService(models.AbstractModel):
 
     @api.model
     def white_list(self, nip):
-        """VAT status and bank accounts from the MF white list, through the client of ``l10n_pl``.
+        """VAT status and bank accounts from the white list of the Ministry of Finance (MF).
+
+        The service is called directly: the client of ``l10n_pl`` goes through the Odoo
+        IAP, which only checks (NIP, account) pairs and does not list the accounts.
 
         :return: ``None`` when the white list did not answer, else a dict with ``status`` (``active``,
             ``exempt`` or ``not_registered``) and ``accounts`` (26-digit account numbers)
         """
-        verification = self.env["l10n_pl.bank.account.verification"]
         try:
-            response = verification._make_request(
-                f"/search/nips/{nip}", params={"date": fields.Date.to_string(fields.Date.context_today(self))}
+            response = requests.get(
+                f"{WHITE_LIST_URL}{nip}",
+                params={"date": fields.Date.to_string(fields.Date.context_today(self))},
+                timeout=GUS_TIMEOUT,
             )
-            content = verification._handle_response(response)
-            entries = (json.loads(content).get("result") or {}).get("entries") or []
-        except (requests.RequestException, ValueError, KeyError, TypeError) as error:
+            response.raise_for_status()
+            entries = (response.json().get("result") or {}).get("entries") or []
+        except (requests.RequestException, ValueError, AttributeError) as error:
             _logger.warning("White list did not answer for NIP %s: %s", nip, error)
             return None
         entry = entries[0] if entries else {}

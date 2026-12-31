@@ -1,3 +1,11 @@
+## 20.0.1.0.2 (2026-12-31)
+
+**Fixed**
+
+- The VAT status and the bank accounts are filled in again at *Fetch from GUS*. The client of the standard
+  module `l10n_pl` no longer returns them, so every fetch ended with *The VAT status could not be checked on
+  the white list.* The module now asks the white list of the Ministry of Finance directly.
+
 ## 20.0.1.0.1 (2026-12-13)
 
 **Changed**

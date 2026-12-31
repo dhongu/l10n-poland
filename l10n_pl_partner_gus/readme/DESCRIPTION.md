@@ -13,8 +13,8 @@ Finance.
   agricultural or the other one; a locality without streets is written as *locality number*, with
   the post town as the city.
 - **VAT status from the white list**: Active, Exempt or Not registered, with its date, on the form
-  and in the contact filters. The call goes through the white-list client of the standard module
-  *Poland - Bank Account Verification*, not a second one.
+  and in the contact filters. The module asks the free service of the Ministry of Finance directly; no key
+  is needed.
 - **Bank accounts**: the accounts of the white list that the contact does not have yet are added,
   so they are ready for the white-list check of payments over 15,000 PLN; none is deleted. A company
   with more than 10 accounts on the list gets none (the limit is configurable).

@@ -28,8 +28,8 @@ fills in the contact.
 - **VAT white list** (Wykaz podatników VAT): published by the Ministry of Finance; it gives the VAT
   status of a NIP (active, exempt, not registered) and its declared bank accounts. Payments over
   15,000 PLN to an account that is not on the list carry tax risks for the payer; the standard Odoo
-  module *Poland - Bank Account Verification* checks them at payment. This module reads the list
-  through that module, it does not call it a second time.
+  Polish localization checks them at payment. This module reads the
+  list directly from the free service of the Ministry of Finance; no key is needed.
 - REGON says whether an entity is active (ended, struck off, bankrupt); it does not say whether it is
   an active VAT payer — that comes from the white list.
 
@@ -60,7 +60,7 @@ real NIP (e.g. `5261040828`, GUS itself).
 
 ## 5. Initial setup
 
-1. Install the module; it brings *Poland - Bank Account Verification* and the Polish localization.
+1. Install the module; it brings the Polish localization.
 2. Ask GUS for a production key (e-mail to `regon_bir@stat.gov.pl` with the company name, REGON,
    contact person, phone, number of simultaneous users and, if fixed, the IP addresses of the server).
 3. Enter the key in the settings (step 1 below). Until it arrives, tick the test environment: it uses
@@ -190,14 +190,14 @@ VAT: Not Active**).
 
 The module **does not post journal entries** and has no reports of its own. Its effect is seen on the
 documents of the partner (the name, address and Tax ID on invoices and KSeF), and on payments: the
-white-list accounts added are the ones *Poland - Bank Account Verification* accepts for payments over
+white-list accounts added are the ones the Polish localization accepts for payments over
 15,000 PLN.
 
 ## 7. Links with other modules / declarations
 
 | Module | Role in the flow |
 |---|---|
-| `l10n_pl` (standard) | the **Polish Localization** section of the settings, where the GUS key is; its white-list client gives the VAT status and the bank accounts and checks the accounts at payment |
+| `l10n_pl` (standard) | the **Polish Localization** section of the settings, where the GUS key is; it checks at payment the bank accounts added at **Fetch from GUS**; the VAT status and the accounts come directly from the Ministry of Finance |
 | `l10n_pl_zip` (optional) | the city list of Poland: the city and the region of a postal code typed by hand; at **Fetch from GUS**, the city of the list is chosen by postal code and name |
 | `base` (standard) | VIES check of the NIP for intra-community operations |
 

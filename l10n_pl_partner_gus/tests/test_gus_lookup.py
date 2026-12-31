@@ -14,6 +14,7 @@ from odoo.tests import TransactionCase, tagged
 from odoo.addons.l10n_pl_partner_gus.models import l10n_pl_gus_service as gus
 
 SERVICE = "odoo.addons.l10n_pl_partner_gus.models.l10n_pl_gus_service.requests.post"
+WHITE_LIST = "odoo.addons.l10n_pl_partner_gus.models.l10n_pl_gus_service.requests.get"
 NIP = "5261040828"
 NIP_TRADER = "9542300619"
 
@@ -107,9 +108,16 @@ class FakeGus:
         return [call[0] for call in self.calls]
 
 
+def white_list_response(content, status_code=200):
+    """A real ``requests`` answer, so that its reading is tested too"""
+    response = requests.Response()
+    response.status_code = status_code
+    response._content = content if isinstance(content, bytes) else json.dumps(content).encode()
+    return response
+
+
 def white_list(status="Czynny", accounts=(ACCOUNT_1,), nip=NIP):
-    response = MagicMock(status_code=200)
-    response.content = json.dumps(
+    return white_list_response(
         {
             "result": {
                 "entries": [{"identifier": nip, "subjects": [{"statusVat": status, "accountNumbers": list(accounts)}]}],
@@ -117,8 +125,7 @@ def white_list(status="Czynny", accounts=(ACCOUNT_1,), nip=NIP):
                 "requestDateTime": "10-12-2026 10:00:00",
             }
         }
-    ).encode()
-    return response
+    )
 
 
 @tagged("post_install", "-at_install")
@@ -129,12 +136,11 @@ class TestGusLookup(TransactionCase):
         cls.env.company.l10n_pl_gus_api_key = "KEY45678901234567890"
         cls.env.company.l10n_pl_gus_test_mode = False
         cls.partner = cls.env["res.partner"].create({"name": "To fill", "vat": f"PL{NIP}"})
-        cls.Verification = cls.registry["l10n_pl.bank.account.verification"]
 
     def fetch(self, partner=None, gus_fake=None, wl=None):
         gus_fake = gus_fake or FakeGus()
         wl_mock = MagicMock(return_value=wl or white_list())
-        with patch(SERVICE, side_effect=gus_fake), patch.object(self.Verification, "_make_request", wl_mock):
+        with patch(SERVICE, side_effect=gus_fake), patch(WHITE_LIST, wl_mock):
             action = (partner or self.partner).action_l10n_pl_fetch_gus()
         return action, gus_fake, wl_mock
 
@@ -222,7 +228,8 @@ class TestGusLookup(TransactionCase):
     def test_ca5_vat_status(self):
         """CA5: the VAT status and its date from the white list, searchable"""
         _action, _fake, wl = self.fetch(wl=white_list(status="Zwolniony"))
-        self.assertEqual(wl.call_args.args[0], f"/search/nips/{NIP}")
+        self.assertEqual(wl.call_args.args[0], f"https://wykazpodatnikowvat.mf.gov.pl/api/search/nips/{NIP}")
+        self.assertEqual(wl.call_args.kwargs["params"], {"date": str(self.partner.l10n_pl_vat_status_date)})
         self.assertEqual(self.partner.l10n_pl_vat_status, "exempt")
         self.assertTrue(self.partner.l10n_pl_vat_status_date)
         not_active = self.env["res.partner"].search([("l10n_pl_vat_status", "in", ("exempt", "not_registered"))])
@@ -300,7 +307,7 @@ class TestGusLookup(TransactionCase):
         wl = MagicMock(side_effect=requests.ConnectionError("down"))
         with (
             patch(SERVICE, side_effect=FakeGus()),
-            patch.object(self.Verification, "_make_request", wl),
+            patch(WHITE_LIST, wl),
             self.assertLogs(LOGGER, "WARNING"),
         ):
             action = self.partner.action_l10n_pl_fetch_gus()
@@ -351,10 +358,20 @@ class TestGusLookup(TransactionCase):
         )
         with self.assertRaisesRegex(UserError, "No entity found"):
             self.fetch(gus_fake=odd)
-        response = MagicMock(status_code=200, content=b'{"result": null}')
-        with patch.object(self.Verification, "_make_request", return_value=response):
-            result = self.env["l10n.pl.gus.service"].white_list("5261040828")
-        self.assertFalse(result and result.get("accounts"))
+        with patch(WHITE_LIST, return_value=white_list_response({"result": None})):
+            result = self.env["l10n.pl.gus.service"].white_list(NIP)
+        self.assertFalse(result["accounts"])
+
+    def test_white_list_unusable_answer(self):
+        """Edge cases: an HTTP error (limit of requests) or an answer that is not the expected JSON is no answer"""
+        service = self.env["l10n.pl.gus.service"]
+        for response in (
+            white_list_response({"code": "WL-191"}, status_code=429),
+            white_list_response(b"<html>busy</html>"),
+            white_list_response([]),
+        ):
+            with patch(WHITE_LIST, return_value=response), self.assertLogs(LOGGER, "WARNING"):
+                self.assertIsNone(service.white_list(NIP))
 
     def test_parse_soap_fault(self):
         """A SOAP answer without a result is an unavailable GUS"""
