@@ -40,9 +40,9 @@ service) and the VAT white list of the Ministry of Finance.
   without streets is written as *locality number*, with the post town as
   the city.
 - **VAT status from the white list**: Active, Exempt or Not registered,
-  with its date, on the form and in the contact filters. The call goes
-  through the white-list client of the standard module *Poland - Bank
-  Account Verification*, not a second one.
+  with its date, on the form and in the contact filters. The module asks
+  the free service of the Ministry of Finance directly; no key is
+  needed.
 - **Bank accounts**: the accounts of the white list that the contact
   does not have yet are added, so they are ready for the white-list
   check of payments over 15,000 PLN; none is deleted. A company with
@@ -161,6 +161,28 @@ Usage
 
 Changelog
 =========
+
+19.0.1.0.3 (2026-12-31)
+-----------------------
+
+**Fixed**
+
+- The VAT status and the bank accounts are filled in again at *Fetch
+  from GUS*. Since the Odoo update of 18 December 2026, the standard
+  module *Poland - Bank Account Verification* no longer returns them, so
+  every fetch ended with *The VAT status could not be checked on the
+  white list.* The module now asks the white list of the Ministry of
+  Finance directly.
+
+19.0.1.0.2 (2026-12-13)
+-----------------------
+
+**Changed**
+
+- Apps Store page (``static/description/index.html``) regenerated with
+  the Terrabit template.
+- Apps Store banner without the Odoo version (the store already shows
+  the versions).
 
 19.0.1.0.1 (2026-12-10)
 -----------------------
