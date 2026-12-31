@@ -1,3 +1,12 @@
+## 19.0.1.0.3 (2026-12-31)
+
+**Fixed**
+
+- The VAT status and the bank accounts are filled in again at *Fetch from GUS*. Since the Odoo update of
+  18 December 2026, the standard module *Poland - Bank Account Verification* no longer returns them, so
+  every fetch ended with *The VAT status could not be checked on the white list.* The module now asks the
+  white list of the Ministry of Finance directly.
+
 ## 19.0.1.0.2 (2026-12-13)
 
 **Changed**

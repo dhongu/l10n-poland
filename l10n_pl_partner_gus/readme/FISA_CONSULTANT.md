@@ -197,7 +197,7 @@ white-list accounts added are the ones *Poland - Bank Account Verification* acce
 
 | Module | Role in the flow |
 |---|---|
-| `l10n_pl_bank_verification` (standard) | its white-list client gives the VAT status and the bank accounts; it checks the accounts at payment |
+| `l10n_pl_bank_verification` (standard) | it checks at payment the bank accounts added at **Fetch from GUS**; the VAT status and the accounts come directly from the Ministry of Finance |
 | `l10n_pl` (standard) | the **Polish Localization** section of the settings, where the GUS key is |
 | `l10n_pl_zip` (optional) | the city list of Poland: the city and the region of a postal code typed by hand; at **Fetch from GUS**, the city of the list is chosen by postal code and name |
 | `base_vat` (standard) | VIES check of the NIP for intra-community operations |

@@ -90,8 +90,8 @@ class RoutingGus(FakeGus):
         return super().__call__(url, data=data, headers=headers, timeout=timeout)
 
 
-def fake_white_list(endpoint, params=None):
-    nip = endpoint.rsplit("/", 1)[-1]
+def fake_white_list(url, params=None, timeout=None):
+    nip = url.rsplit("/", 1)[-1]
     if nip == NIP_ENDED:
         return white_list(status=None, accounts=(), nip=nip)
     if nip == NIP_REGON:
@@ -134,14 +134,10 @@ class TestPlGusScreenshots(ScreenshotCase or object):
                 "l10n_pl_gus_api_key": "KEY45678901234567890",
             }
         )
-        fake_requests = MagicMock(post=RoutingGus(), RequestException=requests.RequestException)
-        verification = env.registry["l10n_pl.bank.account.verification"]
-        for patcher in (
-            patch("odoo.addons.l10n_pl_partner_gus.models.l10n_pl_gus_service.requests", fake_requests),
-            patch.object(verification, "_make_request", side_effect=fake_white_list),
-        ):
-            patcher.start()
-            cls.addClassCleanup(patcher.stop)
+        fake_requests = MagicMock(post=RoutingGus(), get=fake_white_list, RequestException=requests.RequestException)
+        patcher = patch("odoo.addons.l10n_pl_partner_gus.models.l10n_pl_gus_service.requests", fake_requests)
+        patcher.start()
+        cls.addClassCleanup(patcher.stop)
         Partner = env["res.partner"]
         cls.new_partner = Partner.create({"name": "New customer", "is_company": True, "vat": NIP_ACTIVE})
         cls.old_partner = Partner.create(
